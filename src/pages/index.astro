@@ -1,25 +1,68 @@
 ---
-import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
+import Layout from "@/layouts/Layout.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import Benefits from "@/components/Benefits.astro";
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import { Button } from "@/components/ui/button";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+<Layout title="Albana Studio | Productos Digitales">
+	<HeroSection />
+	<h2 id="productos" class="font-medium text-4xl tracking-tight text-balance mt-28 underline">Productos en temporada</h2>
+	<div class="mt-20 flex flex-wrap justify-center gap-12">
+		<ProductCard 
+			imageUrl="/calendario.png" 
+			title="Calendario de contenidos" 
+			description="EDICIÓN PRIMAVERA. Llevate un mes entero de ideas y posteos para saber siempre qué publicar, pensados para tu marca y sin perder tiempo en planificación."
+		/>
+		<ProductCard 
+			imageUrl="/guiones.png" 
+			title="Guiones para Reels/TikToks" 
+			description="Pack de ideas creativas y estructuradas para que grabes contenido viral con mensajes claros y estratégicos, sin quedarte en blanco frente a la cámara."
+		/>
+		<ProductCard 
+			imageUrl="/landing.png" 
+			title="Landing page + automatización" 
+			description="Una página web simple y efectiva con botones estratégicos + respuestas automáticas que convierten visitas en clientes."
+		/>
+	</div>
+	<Button className="cursor-pointer mx-auto block mt-10" id="btn-showmore">Ver más...</Button>
+	<div class="mt-12 flex flex-wrap justify-center gap-12" id="more-products" style="display: none;">
+		<ProductCard 
+			imageUrl="/plantillas.png" 
+			title="Plantillas editables para posts" 
+			description="EDICIÓN PRIMAVERA. Diseños editables y profesionales que podés reutilizar en Canva, manteniendo tu feed ordenado, coherente y atractivo sin esfuerzo."
+		/>
+		<ProductCard 
+			imageUrl="/perfil.png" 
+			title="Auditoría de perfil + optimización" 
+			description="Reviso tu perfil de arriba a abajo y te entrego un informe con mejoras concretas para que tus redes crezcan en relación al objetivo que querés lograr."
+		/>
+		<ProductCard 
+			imageUrl="/copywriting.png" 
+			title="Copywriting para mails o anuncios" 
+			description="Pack y recomendaciones para textos persuasivos que venden: ideales para campañas de publicidad, correos de venta o mensajes clave de tu negocio."
+		/>
+	</div>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+	<h2 id="productos" class="font-medium text-4xl tracking-tight text-balance mt-28 underline">Los beneficios para vos</h2>
+	<Benefits />
+	<p class="mt-10">Es hora de que des el siguiente paso para transformar las redes de tu marca, enfocarte en tu negocio e invertir tu dinero en soluciones personalizadas y útiles.</p>
+
+
+
+	<footer class="h-20"></footer>
+
+	<script>
+		const btnShowMore = document.getElementById('btn-showmore');
+		btnShowMore?.addEventListener('click', () => {
+			btnShowMore.style.display = 'none';
+			const moreProducts = document.getElementById('more-products');
+			if (moreProducts) {
+				moreProducts.style.display = 'flex';
+			}
+		});
+	</script>
+</Layout>
+
