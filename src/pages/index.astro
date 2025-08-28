@@ -5,6 +5,15 @@ import ProductCard from "@/components/ProductCard.astro";
 import Benefits from "@/components/Benefits.astro";
 
 import { Button } from "@/components/ui/button";
+import {
+	Card,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import { IconBolt } from "@tabler/icons-react";
+import { IconPackage } from "@tabler/icons-react";
+import { IconCoin } from "@tabler/icons-react";
+import { IconHeartHandshake } from "@tabler/icons-react";
 ---
 
 <Layout title="Albana Studio | Productos Digitales">
@@ -47,12 +56,37 @@ import { Button } from "@/components/ui/button";
 	</div>
 
 	<h2 id="productos" class="font-medium text-4xl tracking-tight text-balance mt-28 underline">Los beneficios para vos</h2>
-	<Benefits />
+	<section class="mt-12 flex flex-wrap justify-center gap-8">
+		<Card className="w-full sm:w-[23%] transition-all duration-200 shadow-lg">
+			<CardHeader className="flex items-center text-center gap-4 px-6">
+				<IconBolt className="w-10 h-10 text-[#e58283]" />
+				<CardTitle className="font-normal">Entrega rápida</CardTitle>
+			</CardHeader>
+		</Card>
+		<Card className="w-full sm:w-[23%] transition-all duration-200 shadow-lg">
+			<CardHeader className="flex items-center text-center gap-4 px-6">
+				<IconPackage className="w-10 h-10 text-[#e58283]" />
+				<CardTitle className="font-normal">Packs listos para usar</CardTitle>
+			</CardHeader>
+		</Card>
+		<Card className="w-full sm:w-[23%] transition-all duration-200 shadow-lg">
+			<CardHeader className="flex items-center text-center gap-4 px-6">
+				<IconCoin className="w-10 h-10 text-[#e58283]" />
+				<CardTitle className="font-normal">Precios accesibles</CardTitle>
+			</CardHeader>
+		</Card>
+		<Card className="w-full sm:w-[23%] transition-all duration-200 shadow-lg">
+			<CardHeader className="flex items-center text-center gap-4 px-6">
+				<IconHeartHandshake className="w-10 h-10 text-[#e58283]" />
+				<CardTitle className="font-normal">Productos adaptados</CardTitle>
+			</CardHeader>
+		</Card>
+	</section>
 	<p class="mt-10">Es hora de que des el siguiente paso para transformar las redes de tu marca, enfocarte en tu negocio e invertir tu dinero en soluciones personalizadas y útiles.</p>
 
 
 
-	<footer class="h-20"></footer>
+	<div class="h-10"></div>
 
 	<script>
 		const btnShowMore = document.getElementById('btn-showmore');
